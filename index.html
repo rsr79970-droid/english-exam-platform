@@ -1,0 +1,2461 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>ExamPrep AI — English Exam Preparation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Satoshi:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <script>
+      
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              display: ["Clash Display", "sans-serif"],
+              body: ["Satoshi", "sans-serif"],
+            },
+            colors: {
+              brand: {
+                50: "#f0f0ff",
+                100: "#e0e0ff",
+                400: "#818cf8",
+                500: "#6366f1",
+                600: "#4f46e5",
+                700: "#4338ca",
+                900: "#1e1b4b",
+              },
+              surface: {
+                900: "#0a0a14",
+                800: "#11111f",
+                700: "#171728",
+                600: "#1e1e35",
+                500: "#252542",
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Satoshi", sans-serif;
+        background: #0a0a14;
+        color: #e2e8f0;
+        overflow-x: hidden;
+      }
+      h1,
+      h2,
+      h3,
+      .font-display {
+        font-family: "Clash Display", sans-serif;
+      }
+
+      /* Animated gradient background */
+      .hero-bg {
+        background: linear-gradient(
+          135deg,
+          #0a0a14 0%,
+          #1a1040 30%,
+          #0d1a40 60%,
+          #0a0a14 100%
+        );
+        position: relative;
+        overflow: hidden;
+      }
+      .hero-bg::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(
+            ellipse 80% 50% at 20% 40%,
+            rgba(99, 102, 241, 0.25) 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            ellipse 60% 40% at 80% 60%,
+            rgba(139, 92, 246, 0.2) 0%,
+            transparent 60%
+          );
+        animation: pulse-bg 8s ease-in-out infinite alternate;
+      }
+      @keyframes pulse-bg {
+        from {
+          opacity: 0.6;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      .orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(80px);
+        animation: float 10s ease-in-out infinite alternate;
+        pointer-events: none;
+      }
+      @keyframes float {
+        0% {
+          transform: translateY(0) scale(1);
+        }
+        100% {
+          transform: translateY(-30px) scale(1.05);
+        }
+      }
+
+      /* Glass cards */
+      .glass {
+        background: rgba(255, 255, 255, 0.04);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 20px;
+        transition: all 0.3s ease;
+      }
+      .glass:hover {
+        background: rgba(255, 255, 255, 0.07);
+        border-color: rgba(99, 102, 241, 0.3);
+        transform: translateY(-3px);
+      }
+
+      /* Nav */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        background: rgba(10, 10, 20, 0.8);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      /* Buttons */
+      .btn-primary {
+        background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        color: #fff;
+        border: none;
+        border-radius: 12px;
+        padding: 12px 28px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        font-family: "Satoshi", sans-serif;
+      }
+      .btn-primary::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, #818cf8, #a78bfa);
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+      .btn-primary:hover::before {
+        opacity: 1;
+      }
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 35px rgba(99, 102, 241, 0.4);
+      }
+      .btn-primary:active {
+        transform: translateY(0) scale(0.98);
+      }
+      .btn-primary span {
+        position: relative;
+        z-index: 1;
+      }
+
+      .btn-ghost {
+        background: rgba(255, 255, 255, 0.06);
+        color: #e2e8f0;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 12px;
+        padding: 12px 28px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-family: "Satoshi", sans-serif;
+      }
+      .btn-ghost:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.2);
+        transform: translateY(-2px);
+      }
+
+      /* Tabs */
+      .tab-btn {
+        padding: 10px 22px;
+        border-radius: 10px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.25s;
+        border: none;
+        font-family: "Satoshi", sans-serif;
+        font-size: 14px;
+      }
+      .tab-btn.active {
+        background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        color: #fff;
+        box-shadow: 0 6px 20px rgba(99, 102, 241, 0.35);
+      }
+      .tab-btn:not(.active) {
+        background: rgba(255, 255, 255, 0.05);
+        color: #94a3b8;
+      }
+      .tab-btn:not(.active):hover {
+        background: rgba(255, 255, 255, 0.09);
+        color: #e2e8f0;
+      }
+
+      /* Topic cards */
+      .topic-card {
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+      .topic-card:hover {
+        transform: translateY(-5px) scale(1.02);
+      }
+      .topic-card.selected {
+        border-color: rgba(99, 102, 241, 0.6) !important;
+        background: rgba(99, 102, 241, 0.1) !important;
+      }
+
+      /* Answer difficulty buttons */
+      .diff-btn {
+        padding: 8px 18px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.25s;
+        border: 1px solid;
+        font-family: "Satoshi", sans-serif;
+      }
+      .diff-easy {
+        background: rgba(16, 185, 129, 0.1);
+        color: #34d399;
+        border-color: rgba(16, 185, 129, 0.3);
+      }
+      .diff-easy:hover,
+      .diff-easy.active {
+        background: rgba(16, 185, 129, 0.2);
+        border-color: #34d399;
+      }
+      .diff-medium {
+        background: rgba(245, 158, 11, 0.1);
+        color: #fbbf24;
+        border-color: rgba(245, 158, 11, 0.3);
+      }
+      .diff-medium:hover,
+      .diff-medium.active {
+        background: rgba(245, 158, 11, 0.2);
+        border-color: #fbbf24;
+      }
+      .diff-advanced {
+        background: rgba(239, 68, 68, 0.1);
+        color: #f87171;
+        border-color: rgba(239, 68, 68, 0.3);
+      }
+      .diff-advanced:hover,
+      .diff-advanced.active {
+        background: rgba(239, 68, 68, 0.2);
+        border-color: #f87171;
+      }
+
+      /* Grammar options */
+      .gram-option {
+        padding: 14px 18px;
+        border-radius: 12px;
+        cursor: pointer;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        transition: all 0.25s;
+        font-family: "Satoshi", sans-serif;
+        text-align: left;
+        width: 100%;
+      }
+      .gram-option:hover:not(:disabled) {
+        background: rgba(99, 102, 241, 0.15);
+        border-color: rgba(99, 102, 241, 0.4);
+      }
+      .gram-option.correct {
+        background: rgba(16, 185, 129, 0.15);
+        border-color: #10b981;
+        color: #34d399;
+      }
+      .gram-option.wrong {
+        background: rgba(239, 68, 68, 0.15);
+        border-color: #ef4444;
+        color: #f87171;
+      }
+      .gram-option:disabled {
+        cursor: default;
+      }
+
+      /* Progress bar */
+      .progress-bar {
+        height: 6px;
+        border-radius: 3px;
+        background: rgba(255, 255, 255, 0.08);
+        overflow: hidden;
+      }
+      .progress-fill {
+        height: 100%;
+        border-radius: 3px;
+        background: linear-gradient(90deg, #6366f1, #8b5cf6);
+        transition: width 0.6s ease;
+      }
+
+      /* Score cards */
+      .score-card {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 16px;
+        padding: 20px;
+        text-align: center;
+      }
+
+      /* Fade animation */
+      .fade-in {
+        animation: fadeIn 0.4s ease forwards;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(12px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Sections */
+      section {
+        display: none;
+      }
+      section.active {
+        display: block;
+      }
+
+      /* Scrollbar */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0a0a14;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #2d2d50;
+        border-radius: 3px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #4338ca;
+      }
+
+      /* Explanation box */
+      .explanation-box {
+        background: linear-gradient(
+          135deg,
+          rgba(99, 102, 241, 0.1),
+          rgba(139, 92, 246, 0.08)
+        );
+        border: 1px solid rgba(99, 102, 241, 0.25);
+        border-radius: 14px;
+        padding: 18px;
+        margin-top: 14px;
+      }
+      .success-box {
+        background: rgba(16, 185, 129, 0.1);
+        border: 1px solid rgba(16, 185, 129, 0.3);
+        border-radius: 14px;
+        padding: 14px;
+        margin-top: 14px;
+      }
+
+      /* Streak badge */
+      .streak-badge {
+        background: linear-gradient(135deg, #f59e0b, #ef4444);
+        color: #fff;
+        border-radius: 50px;
+        padding: 4px 14px;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      /* Nav link */
+      .nav-link {
+        color: #94a3b8;
+        cursor: pointer;
+        font-weight: 500;
+        transition: color 0.2s;
+        padding: 6px 12px;
+        border-radius: 8px;
+        font-size: 15px;
+      }
+      .nav-link:hover,
+      .nav-link.active {
+        color: #fff;
+        background: rgba(99, 102, 241, 0.15);
+      }
+      .nav-link.active {
+        color: #818cf8;
+      }
+
+      /* Mobile menu */
+      @media (max-width: 768px) {
+        .desktop-nav {
+          display: none;
+        }
+        .mobile-menu-btn {
+          display: flex;
+        }
+      }
+      @media (min-width: 769px) {
+        .mobile-menu-btn {
+          display: none;
+        }
+        .mobile-nav {
+          display: none !important;
+        }
+      }
+      .mobile-nav.open {
+        display: flex !important;
+      }
+
+      /* Copy btn */
+      .copy-btn {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+        padding: 6px 12px;
+        font-size: 12px;
+        cursor: pointer;
+        color: #94a3b8;
+        transition: all 0.2s;
+        font-family: "Satoshi", sans-serif;
+      }
+      .copy-btn:hover {
+        background: rgba(255, 255, 255, 0.12);
+        color: #e2e8f0;
+      }
+      .copy-btn.copied {
+        background: rgba(16, 185, 129, 0.15);
+        border-color: rgba(16, 185, 129, 0.4);
+        color: #34d399;
+      }
+
+      /* XP bar */
+      .xp-bar {
+        background: rgba(255, 255, 255, 0.06);
+        border-radius: 50px;
+        height: 10px;
+        overflow: hidden;
+      }
+      .xp-fill {
+        height: 100%;
+        border-radius: 50px;
+        background: linear-gradient(90deg, #6366f1, #a78bfa);
+        transition: width 0.8s ease;
+      }
+
+      /* Leaderboard */
+      .lb-row:hover {
+        background: rgba(255, 255, 255, 0.04);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAV -->
+    <nav class="px-6 py-4">
+      <div class="max-w-7xl mx-auto flex items-center justify-between">
+        <div
+          class="flex items-center gap-3 cursor-pointer"
+          onclick="showSection('home')"
+        >
+          <div
+            class="w-9 h-9 rounded-xl flex items-center justify-center"
+            style="background: linear-gradient(135deg, #6366f1, #8b5cf6)"
+          >
+            <i class="fas fa-brain text-white text-sm"></i>
+          </div>
+          <span class="font-display text-lg font-semibold text-white"
+            >ExamPrep <span style="color: #818cf8">AI</span></span
+          >
+        </div>
+        <div class="desktop-nav flex items-center gap-1">
+          <span class="nav-link" onclick="showSection('home')">Home</span>
+          <span class="nav-link" onclick="showSection('speaking')"
+            >Speaking</span
+          >
+          <span class="nav-link" onclick="showSection('grammar')">Grammar</span>
+          <span class="nav-link" onclick="showSection('exam')">Exam Mode</span>
+          <span class="nav-link" onclick="showSection('dashboard')"
+            >Dashboard</span
+          >
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="hidden md:flex items-center gap-2">
+            <span class="streak-badge"
+              ><i class="fas fa-fire mr-1"></i
+              ><span id="nav-streak">0</span></span
+            >
+            <div
+              class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold"
+              style="background: linear-gradient(135deg, #6366f1, #8b5cf6)"
+            >
+              <i class="fas fa-user text-white text-xs"></i>
+            </div>
+          </div>
+          <button
+            class="mobile-menu-btn btn-ghost py-2 px-3"
+            onclick="toggleMobileMenu()"
+          >
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </div>
+      <!-- Mobile nav -->
+      <div id="mobile-nav" class="mobile-nav flex-col gap-2 mt-4 pb-2 hidden">
+        <span
+          class="nav-link block"
+          onclick="
+            showSection('home');
+            toggleMobileMenu();
+          "
+          >Home</span
+        >
+        <span
+          class="nav-link block"
+          onclick="
+            showSection('speaking');
+            toggleMobileMenu();
+          "
+          >Speaking</span
+        >
+        <span
+          class="nav-link block"
+          onclick="
+            showSection('grammar');
+            toggleMobileMenu();
+          "
+          >Grammar</span
+        >
+        <span
+          class="nav-link block"
+          onclick="
+            showSection('exam');
+            toggleMobileMenu();
+          "
+          >Exam Mode</span
+        >
+        <span
+          class="nav-link block"
+          onclick="
+            showSection('dashboard');
+            toggleMobileMenu();
+          "
+          >Dashboard</span
+        >
+      </div>
+    </nav>
+
+    <!-- ═══════════════════════════════════════════ HOME ═══════════════════════════════════════════ -->
+    <section id="sec-home" class="active pt-20">
+      <!-- Hero -->
+      <div
+        class="hero-bg min-h-screen flex items-center justify-center relative px-6 py-24"
+      >
+        <div
+          class="orb w-96 h-96"
+          style="
+            background: rgba(99, 102, 241, 0.3);
+            top: -80px;
+            left: -80px;
+            animation-delay: 0s;
+          "
+        ></div>
+        <div
+          class="orb w-80 h-80"
+          style="
+            background: rgba(139, 92, 246, 0.25);
+            bottom: -40px;
+            right: -60px;
+            animation-delay: 3s;
+          "
+        ></div>
+        <div
+          class="orb w-60 h-60"
+          style="
+            background: rgba(59, 130, 246, 0.2);
+            top: 40%;
+            left: 60%;
+            animation-delay: 6s;
+          "
+        ></div>
+
+        <div class="max-w-4xl mx-auto text-center relative z-10 fade-in">
+          <div
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-8"
+            style="
+              background: rgba(99, 102, 241, 0.15);
+              border: 1px solid rgba(99, 102, 241, 0.3);
+            "
+          >
+            <span
+              class="w-2 h-2 rounded-full bg-green-400 animate-pulse"
+            ></span>
+            <span class="text-sm text-indigo-300 font-medium"
+              >AI-Powered • Real-time Feedback • Free</span
+            >
+          </div>
+
+          <h1
+            class="font-display text-5xl md:text-7xl font-bold text-white leading-tight mb-6"
+          >
+            AI English<br />
+            <span
+              style="
+                background: linear-gradient(135deg, #818cf8, #a78bfa, #c084fc);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+              "
+              >Exam Prep</span
+            >
+          </h1>
+          <p
+            class="text-xl text-slate-400 mb-10 max-w-2xl mx-auto leading-relaxed"
+          >
+            Master grammar, perfect your speaking, and crush your English exam
+            with intelligent AI-powered practice and instant explanations.
+          </p>
+
+          <div class="flex flex-wrap gap-4 justify-center mb-16">
+            <button
+              class="btn-primary text-lg px-8 py-4"
+              onclick="showSection('grammar')"
+            >
+              <span
+                ><i class="fas fa-pen-to-square mr-2"></i>Start Grammar</span
+              >
+            </button>
+            <button
+              class="btn-ghost text-lg px-8 py-4"
+              onclick="showSection('speaking')"
+            >
+              <i class="fas fa-microphone mr-2"></i>Start Speaking
+            </button>
+            <button
+              class="btn-ghost text-lg px-8 py-4"
+              onclick="showSection('exam')"
+            >
+              <i class="fas fa-stopwatch mr-2"></i>Exam Mode
+            </button>
+          </div>
+
+          <!-- Stats row -->
+          <div class="grid grid-cols-3 gap-6 max-w-lg mx-auto">
+            <div class="text-center">
+              <div class="font-display text-3xl font-bold text-white">50+</div>
+              <div class="text-slate-500 text-sm mt-1">Grammar Questions</div>
+            </div>
+            <div
+              class="text-center"
+              style="
+                border-left: 1px solid rgba(255, 255, 255, 0.1);
+                border-right: 1px solid rgba(255, 255, 255, 0.1);
+              "
+            >
+              <div class="font-display text-3xl font-bold text-white">6</div>
+              <div class="text-slate-500 text-sm mt-1">Speaking Topics</div>
+            </div>
+            <div class="text-center">
+              <div class="font-display text-3xl font-bold text-white">AI</div>
+              <div class="text-slate-500 text-sm mt-1">Explanations</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature cards -->
+      <div class="max-w-7xl mx-auto px-6 py-20">
+        <h2 class="font-display text-3xl font-bold text-white text-center mb-4">
+          Everything you need to succeed
+        </h2>
+        <p class="text-slate-400 text-center mb-12">
+          A complete exam prep toolkit powered by AI
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div
+            class="glass p-7 cursor-pointer"
+            onclick="showSection('grammar')"
+          >
+            <div
+              class="w-12 h-12 rounded-2xl flex items-center justify-center mb-4"
+              style="
+                background: linear-gradient(
+                  135deg,
+                  rgba(99, 102, 241, 0.3),
+                  rgba(139, 92, 246, 0.2)
+                );
+                border: 1px solid rgba(99, 102, 241, 0.3);
+              "
+            >
+              <i class="fas fa-spell-check text-indigo-400 text-xl"></i>
+            </div>
+            <h3 class="font-display text-lg font-semibold text-white mb-2">
+              Grammar Practice
+            </h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Past Simple, Conditionals, Modal Verbs, Phrasal Verbs and more —
+              with instant AI explanations when you get it wrong.
+            </p>
+          </div>
+          <div
+            class="glass p-7 cursor-pointer"
+            onclick="showSection('speaking')"
+          >
+            <div
+              class="w-12 h-12 rounded-2xl flex items-center justify-center mb-4"
+              style="
+                background: linear-gradient(
+                  135deg,
+                  rgba(139, 92, 246, 0.3),
+                  rgba(168, 85, 247, 0.2)
+                );
+                border: 1px solid rgba(139, 92, 246, 0.3);
+              "
+            >
+              <i class="fas fa-comments text-purple-400 text-xl"></i>
+            </div>
+            <h3 class="font-display text-lg font-semibold text-white mb-2">
+              Speaking Practice
+            </h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Real exam-style speaking questions with Easy, Medium and Advanced
+              model answers. Copy and study to improve fluency.
+            </p>
+          </div>
+          <div class="glass p-7 cursor-pointer" onclick="showSection('exam')">
+            <div
+              class="w-12 h-12 rounded-2xl flex items-center justify-center mb-4"
+              style="
+                background: linear-gradient(
+                  135deg,
+                  rgba(239, 68, 68, 0.2),
+                  rgba(245, 158, 11, 0.15)
+                );
+                border: 1px solid rgba(239, 68, 68, 0.25);
+              "
+            >
+              <i class="fas fa-stopwatch text-red-400 text-xl"></i>
+            </div>
+            <h3 class="font-display text-lg font-semibold text-white mb-2">
+              Exam Mode
+            </h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Simulate a real exam with a countdown timer, random questions,
+              final score and detailed mistake review.
+            </p>
+          </div>
+          <div
+            class="glass p-7 cursor-pointer"
+            onclick="showSection('dashboard')"
+          >
+            <div
+              class="w-12 h-12 rounded-2xl flex items-center justify-center mb-4"
+              style="
+                background: linear-gradient(
+                  135deg,
+                  rgba(16, 185, 129, 0.2),
+                  rgba(6, 182, 212, 0.15)
+                );
+                border: 1px solid rgba(16, 185, 129, 0.25);
+              "
+            >
+              <i class="fas fa-chart-line text-emerald-400 text-xl"></i>
+            </div>
+            <h3 class="font-display text-lg font-semibold text-white mb-2">
+              Progress Dashboard
+            </h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Track your scores, daily streaks, XP points, and identify your
+              weak grammar topics with beautiful analytics.
+            </p>
+          </div>
+          <div class="glass p-7">
+            <div
+              class="w-12 h-12 rounded-2xl flex items-center justify-center mb-4"
+              style="
+                background: linear-gradient(
+                  135deg,
+                  rgba(245, 158, 11, 0.2),
+                  rgba(251, 191, 36, 0.15)
+                );
+                border: 1px solid rgba(245, 158, 11, 0.25);
+              "
+            >
+              <i class="fas fa-bolt text-amber-400 text-xl"></i>
+            </div>
+            <h3 class="font-display text-lg font-semibold text-white mb-2">
+              Instant AI Feedback
+            </h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Get detailed explanations, grammar rules, examples and why your
+              answer was wrong — learn from every mistake.
+            </p>
+          </div>
+          <div class="glass p-7">
+            <div
+              class="w-12 h-12 rounded-2xl flex items-center justify-center mb-4"
+              style="
+                background: linear-gradient(
+                  135deg,
+                  rgba(59, 130, 246, 0.2),
+                  rgba(99, 102, 241, 0.15)
+                );
+                border: 1px solid rgba(59, 130, 246, 0.25);
+              "
+            >
+              <i class="fas fa-fire text-blue-400 text-xl"></i>
+            </div>
+            <h3 class="font-display text-lg font-semibold text-white mb-2">
+              Streak & XP System
+            </h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Stay motivated with daily streaks, XP points and level-up system.
+              Turn studying into an addictive habit.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ SPEAKING ═══════════════════════════════════════════ -->
+    <section id="sec-speaking" class="pt-24 pb-16 px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="mb-10">
+          <h2 class="font-display text-4xl font-bold text-white mb-3">
+            Speaking Practice
+          </h2>
+          <p class="text-slate-400">
+            Choose a topic, pick a question, and study model answers at
+            different difficulty levels.
+          </p>
+        </div>
+
+        <!-- Topic grid -->
+        <div
+          id="topic-grid"
+          class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-10"
+        ></div>
+
+        <!-- Questions panel -->
+        <div id="questions-panel" class="hidden">
+          <div class="flex items-center gap-3 mb-6">
+            <button
+              class="btn-ghost py-2 px-4 text-sm"
+              onclick="
+                document
+                  .getElementById('questions-panel')
+                  .classList.add('hidden')
+              "
+            >
+              <i class="fas fa-arrow-left mr-2"></i>Topics
+            </button>
+            <h3
+              id="topic-title"
+              class="font-display text-2xl font-bold text-white"
+            ></h3>
+          </div>
+          <div
+            id="questions-list"
+            class="grid grid-cols-1 md:grid-cols-2 gap-5"
+          ></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ GRAMMAR ═══════════════════════════════════════════ -->
+    <section id="sec-grammar" class="pt-24 pb-16 px-6">
+      <div class="max-w-3xl mx-auto">
+        <div class="mb-8">
+          <h2 class="font-display text-4xl font-bold text-white mb-3">
+            Grammar Practice
+          </h2>
+          <p class="text-slate-400">
+            Answer questions and get instant AI explanations for every mistake.
+          </p>
+        </div>
+
+        <!-- Filter tabs -->
+        <div class="flex flex-wrap gap-2 mb-8" id="grammar-filter">
+          <button class="tab-btn active" onclick="filterGrammar('all', this)">
+            All Topics
+          </button>
+          <button class="tab-btn" onclick="filterGrammar('past', this)">
+            Past Tenses
+          </button>
+          <button class="tab-btn" onclick="filterGrammar('perfect', this)">
+            Present Perfect
+          </button>
+          <button class="tab-btn" onclick="filterGrammar('conditional', this)">
+            Conditionals
+          </button>
+          <button class="tab-btn" onclick="filterGrammar('modal', this)">
+            Modal Verbs
+          </button>
+          <button class="tab-btn" onclick="filterGrammar('comparative', this)">
+            Comparatives
+          </button>
+          <button class="tab-btn" onclick="filterGrammar('phrasal', this)">
+            Phrasal Verbs
+          </button>
+        </div>
+
+        <!-- Score bar -->
+        <div
+          class="glass p-5 mb-6 flex flex-col md:flex-row md:items-center gap-4"
+        >
+          <div class="flex gap-6 flex-1">
+            <div class="text-center">
+              <div
+                class="text-2xl font-display font-bold text-white"
+                id="gram-score"
+              >
+                0
+              </div>
+              <div class="text-xs text-slate-500 mt-1">Score</div>
+            </div>
+            <div class="text-center">
+              <div
+                class="text-2xl font-display font-bold text-emerald-400"
+                id="gram-correct"
+              >
+                0
+              </div>
+              <div class="text-xs text-slate-500 mt-1">Correct</div>
+            </div>
+            <div class="text-center">
+              <div
+                class="text-2xl font-display font-bold text-red-400"
+                id="gram-wrong"
+              >
+                0
+              </div>
+              <div class="text-xs text-slate-500 mt-1">Wrong</div>
+            </div>
+            <div class="text-center">
+              <div
+                class="text-2xl font-display font-bold text-indigo-400"
+                id="gram-total"
+              >
+                0
+              </div>
+              <div class="text-xs text-slate-500 mt-1">Total</div>
+            </div>
+          </div>
+          <div class="flex-1">
+            <div class="flex justify-between text-xs text-slate-500 mb-2">
+              <span>Progress</span>
+              <span id="gram-pct">0%</span>
+            </div>
+            <div class="progress-bar">
+              <div
+                class="progress-fill"
+                id="gram-progress-bar"
+                style="width: 0%"
+              ></div>
+            </div>
+          </div>
+          <button class="btn-ghost py-2 px-4 text-sm" onclick="resetGrammar()">
+            <i class="fas fa-rotate-left mr-2"></i>Reset
+          </button>
+        </div>
+
+        <!-- Question card -->
+        <div id="gram-card" class="glass p-8 fade-in"></div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ EXAM ═══════════════════════════════════════════ -->
+    <section id="sec-exam" class="pt-24 pb-16 px-6">
+      <div class="max-w-3xl mx-auto">
+        <!-- Intro -->
+        <div id="exam-intro">
+          <div class="text-center mb-12">
+            <div
+              class="w-20 h-20 rounded-3xl flex items-center justify-center mx-auto mb-6"
+              style="
+                background: linear-gradient(
+                  135deg,
+                  rgba(239, 68, 68, 0.25),
+                  rgba(245, 158, 11, 0.2)
+                );
+                border: 1px solid rgba(239, 68, 68, 0.3);
+              "
+            >
+              <i class="fas fa-stopwatch text-4xl text-red-400"></i>
+            </div>
+            <h2 class="font-display text-4xl font-bold text-white mb-4">
+              Exam Mode
+            </h2>
+            <p class="text-slate-400 max-w-md mx-auto">
+              Test yourself with a timed exam. 10 random grammar questions. You
+              have 8 minutes. Good luck!
+            </p>
+          </div>
+          <div class="grid grid-cols-3 gap-4 mb-10">
+            <div class="score-card">
+              <div class="text-2xl font-bold text-white mb-1">10</div>
+              <div class="text-slate-400 text-sm">Questions</div>
+            </div>
+            <div class="score-card">
+              <div class="text-2xl font-bold text-white mb-1">8:00</div>
+              <div class="text-slate-400 text-sm">Minutes</div>
+            </div>
+            <div class="score-card">
+              <div class="text-2xl font-bold text-white mb-1">10 XP</div>
+              <div class="text-slate-400 text-sm">Per Correct</div>
+            </div>
+          </div>
+          <div class="text-center">
+            <button
+              class="btn-primary text-xl px-12 py-5"
+              onclick="startExam()"
+            >
+              <span><i class="fas fa-play mr-3"></i>Start Exam</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Exam running -->
+        <div id="exam-running" class="hidden">
+          <div class="flex items-center justify-between mb-6">
+            <div class="text-slate-400 text-sm">
+              Question <span id="exam-q-num">1</span>/10
+            </div>
+            <div
+              id="exam-timer"
+              class="font-display text-2xl font-bold text-white px-5 py-2 rounded-xl"
+              style="
+                background: rgba(239, 68, 68, 0.15);
+                border: 1px solid rgba(239, 68, 68, 0.3);
+                color: #f87171;
+              "
+            >
+              8:00
+            </div>
+            <div class="text-slate-400 text-sm">
+              Score:
+              <span id="exam-score-live" class="text-white font-bold">0</span>
+            </div>
+          </div>
+          <div class="progress-bar mb-8">
+            <div
+              class="progress-fill"
+              id="exam-progress"
+              style="width: 0%"
+            ></div>
+          </div>
+          <div id="exam-card" class="glass p-8 fade-in"></div>
+        </div>
+
+        <!-- Exam results -->
+        <div id="exam-results" class="hidden fade-in">
+          <div class="text-center mb-10">
+            <div id="exam-result-icon" class="text-6xl mb-4"></div>
+            <h2
+              class="font-display text-4xl font-bold text-white mb-2"
+              id="exam-result-title"
+            ></h2>
+            <p class="text-slate-400" id="exam-result-sub"></p>
+          </div>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+            <div class="score-card">
+              <div
+                class="text-3xl font-bold text-white mb-1"
+                id="r-score"
+              ></div>
+              <div class="text-slate-400 text-sm">Score</div>
+            </div>
+            <div class="score-card">
+              <div
+                class="text-3xl font-bold text-emerald-400 mb-1"
+                id="r-correct"
+              ></div>
+              <div class="text-slate-400 text-sm">Correct</div>
+            </div>
+            <div class="score-card">
+              <div
+                class="text-3xl font-bold text-red-400 mb-1"
+                id="r-wrong"
+              ></div>
+              <div class="text-slate-400 text-sm">Wrong</div>
+            </div>
+            <div class="score-card">
+              <div
+                class="text-3xl font-bold text-amber-400 mb-1"
+                id="r-pct"
+              ></div>
+              <div class="text-slate-400 text-sm">Accuracy</div>
+            </div>
+          </div>
+          <div id="mistake-review" class="mb-8"></div>
+          <div class="flex gap-4 justify-center">
+            <button class="btn-primary px-8 py-3" onclick="startExam()">
+              <span><i class="fas fa-rotate-right mr-2"></i>Try Again</span>
+            </button>
+            <button
+              class="btn-ghost px-8 py-3"
+              onclick="showSection('dashboard')"
+            >
+              <i class="fas fa-chart-bar mr-2"></i>Dashboard
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ DASHBOARD ═══════════════════════════════════════════ -->
+    <section id="sec-dashboard" class="pt-24 pb-16 px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="mb-10">
+          <h2 class="font-display text-4xl font-bold text-white mb-3">
+            Your Dashboard
+          </h2>
+          <p class="text-slate-400">
+            Track your learning progress and performance.
+          </p>
+        </div>
+
+        <!-- XP & Level -->
+        <div
+          class="glass p-6 mb-6 flex flex-col md:flex-row md:items-center gap-5"
+        >
+          <div class="flex items-center gap-4 flex-1">
+            <div
+              class="w-16 h-16 rounded-2xl flex items-center justify-center text-2xl font-bold font-display"
+              style="background: linear-gradient(135deg, #6366f1, #8b5cf6)"
+            >
+              <span id="db-level">1</span>
+            </div>
+            <div class="flex-1">
+              <div class="flex items-center gap-3 mb-2">
+                <span
+                  class="font-display font-bold text-white text-xl"
+                  id="db-level-name"
+                  >Beginner</span
+                >
+                <span class="streak-badge"
+                  ><i class="fas fa-fire mr-1"></i
+                  ><span id="db-streak">0</span> day streak</span
+                >
+              </div>
+              <div class="xp-bar">
+                <div class="xp-fill" id="db-xp-bar" style="width: 0%"></div>
+              </div>
+              <div class="flex justify-between text-xs text-slate-500 mt-1">
+                <span><span id="db-xp">0</span> XP</span>
+                <span><span id="db-xp-next">100</span> XP to next level</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats grid -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+          <div class="score-card">
+            <div class="text-3xl font-bold text-white mb-1" id="db-total-score">
+              0
+            </div>
+            <div class="text-slate-400 text-sm">Total XP</div>
+          </div>
+          <div class="score-card">
+            <div
+              class="text-3xl font-bold text-emerald-400 mb-1"
+              id="db-correct"
+            >
+              0
+            </div>
+            <div class="text-slate-400 text-sm">Correct Answers</div>
+          </div>
+          <div class="score-card">
+            <div class="text-3xl font-bold text-red-400 mb-1" id="db-wrong">
+              0
+            </div>
+            <div class="text-slate-400 text-sm">Wrong Answers</div>
+          </div>
+          <div class="score-card">
+            <div class="text-3xl font-bold text-indigo-400 mb-1" id="db-exams">
+              0
+            </div>
+            <div class="text-slate-400 text-sm">Exams Completed</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+          <!-- Speaking progress -->
+          <div class="glass p-6">
+            <h3 class="font-display font-semibold text-white mb-4">
+              <i class="fas fa-comments text-purple-400 mr-2"></i>Speaking
+              Topics Explored
+            </h3>
+            <div id="db-speaking-topics" class="space-y-3"></div>
+          </div>
+          <!-- Grammar breakdown -->
+          <div class="glass p-6">
+            <h3 class="font-display font-semibold text-white mb-4">
+              <i class="fas fa-chart-bar text-indigo-400 mr-2"></i>Grammar by
+              Topic
+            </h3>
+            <div id="db-grammar-topics" class="space-y-3"></div>
+          </div>
+        </div>
+
+        <!-- Exam history -->
+        <div class="glass p-6">
+          <h3 class="font-display font-semibold text-white mb-4">
+            <i class="fas fa-history text-amber-400 mr-2"></i>Exam History
+          </h3>
+          <div id="db-exam-history">
+            <p class="text-slate-500 text-sm">
+              No exams completed yet.
+              <span
+                class="text-indigo-400 cursor-pointer"
+                onclick="showSection('exam')"
+                >Take your first exam →</span
+              >
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-6 text-center">
+          <button
+            class="btn-ghost py-2 px-6 text-sm text-red-400"
+            onclick="clearProgress()"
+            style="border-color: rgba(239, 68, 68, 0.3)"
+          >
+            <i class="fas fa-trash mr-2"></i>Reset All Progress
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════ JAVASCRIPT ══════════════════════════════════════ -->
+    <script>
+      // ─── DATA ─────────────────────────────────────────────────────────────────
+      const TOPICS = [
+        {
+          id: "hometown",
+          label: "Hometown",
+          icon: "fas fa-home",
+          color: "rgba(99,102,241,.3)",
+          border: "rgba(99,102,241,.4)",
+          questions: [
+            {
+              q: "What is your hometown like?",
+              easy: "My hometown is a small city. It is quiet and nice.",
+              medium:
+                "My hometown is a mid-sized city with beautiful parks and friendly people. I really enjoy living there.",
+              advanced:
+                "My hometown is a charming mid-sized city renowned for its rich cultural heritage, vibrant markets, and welcoming atmosphere. It perfectly balances modernity with traditional values.",
+            },
+            {
+              q: "What do you like most about your hometown?",
+              easy: "I like the food and the people.",
+              medium:
+                "I love the local food and the warm community spirit. People are always friendly and helpful.",
+              advanced:
+                "What I appreciate most about my hometown is the remarkable sense of community and the culinary diversity. The local cuisine reflects our cultural roots while the residents maintain strong interpersonal bonds.",
+            },
+            {
+              q: "Has your hometown changed much over the years?",
+              easy: "Yes, there are more buildings now.",
+              medium:
+                "Yes, my hometown has changed significantly. There are new shopping centres and the population has grown a lot.",
+              advanced:
+                "My hometown has undergone substantial transformation over the past decade. Rapid urbanisation has brought modern infrastructure and commercial development, though some would argue this has come at the cost of the city's original character.",
+            },
+            {
+              q: "Would you recommend your hometown to tourists?",
+              easy: "Yes, it is a good place to visit.",
+              medium:
+                "Absolutely! I would recommend it because of the local cuisine, historical sites and warm hospitality.",
+              advanced:
+                "I would wholeheartedly recommend my hometown to tourists seeking an authentic cultural experience. The combination of historical landmarks, distinctive local gastronomy, and genuine community hospitality makes it a truly memorable destination.",
+            },
+          ],
+        },
+        {
+          id: "food",
+          label: "Food",
+          icon: "fas fa-utensils",
+          color: "rgba(245,158,11,.2)",
+          border: "rgba(245,158,11,.4)",
+          questions: [
+            {
+              q: "What is your favourite food?",
+              easy: "I love pizza and pasta.",
+              medium:
+                "My favourite food is pasta because it is delicious and there are so many varieties to try.",
+              advanced:
+                "I have a particular fondness for Italian cuisine, especially artisanal pasta dishes. The versatility of pasta, combined with the depth of flavour achievable through quality ingredients, makes it consistently satisfying.",
+            },
+            {
+              q: "Do you prefer eating at home or at a restaurant?",
+              easy: "I prefer restaurants because the food is tasty.",
+              medium:
+                "I enjoy both, but I tend to prefer restaurants as I can try new dishes and it saves time cooking.",
+              advanced:
+                "While I genuinely appreciate the comfort of home-cooked meals, I find dining out offers an incomparable experience — the ambience, the professional culinary expertise, and the opportunity to explore diverse cuisines make restaurants particularly appealing.",
+            },
+            {
+              q: "Is there any food you dislike?",
+              easy: "I do not like spicy food.",
+              medium:
+                "I am not particularly fond of very spicy dishes as they tend to overwhelm the other flavours for me.",
+              advanced:
+                "I tend to avoid excessively spicy cuisine, not due to intolerance, but because I believe intense heat often masks the subtler flavour profiles that make a dish truly sophisticated.",
+            },
+            {
+              q: "How has your diet changed as you have grown older?",
+              easy: "I eat more vegetables now.",
+              medium:
+                "As I have gotten older I eat healthier food. I eat more vegetables and less junk food than before.",
+              advanced:
+                "My dietary habits have evolved considerably with age. I have shifted from convenience-driven choices towards a more conscientious approach, prioritising whole foods, nutritional balance, and mindful consumption.",
+            },
+          ],
+        },
+        {
+          id: "technology",
+          label: "Technology",
+          icon: "fas fa-laptop",
+          color: "rgba(59,130,246,.2)",
+          border: "rgba(59,130,246,.4)",
+          questions: [
+            {
+              q: "How important is technology in your daily life?",
+              easy: "Very important. I use my phone every day.",
+              medium:
+                "Technology is extremely important in my daily life. I use it for communication, work, and entertainment constantly.",
+              advanced:
+                "Technology is absolutely integral to my daily existence. From professional productivity tools to personal communication platforms, digital technology permeates virtually every aspect of contemporary life in ways that would have been inconceivable two decades ago.",
+            },
+            {
+              q: "Do you think children use technology too much?",
+              easy: "Yes, they use phones too much.",
+              medium:
+                "I think many children spend too much time on screens. It can affect their social skills and physical health.",
+              advanced:
+                "Excessive screen time among children is a genuinely concerning phenomenon. Research increasingly suggests that unregulated digital consumption can impair social development, attention spans, and physical wellbeing, raising important questions about parental responsibility and technological design.",
+            },
+            {
+              q: "What technology could you not live without?",
+              easy: "My smartphone.",
+              medium:
+                "I could not live without my smartphone. It helps me stay connected, manage my schedule and access information instantly.",
+              advanced:
+                "My smartphone has become an indispensable extension of my cognitive and social life. Beyond mere communication, it serves as a navigation system, productivity hub, creative tool, and portal to global information — its absence would fundamentally disrupt my daily functioning.",
+            },
+            {
+              q: "Do you think artificial intelligence will change the world?",
+              easy: "Yes, it will help us do things faster.",
+              medium:
+                "Definitely. AI will revolutionise medicine, education, and many industries in the coming years.",
+              advanced:
+                "Artificial intelligence represents arguably the most transformative technological development in human history. Its potential to reshape healthcare diagnostics, educational personalisation, scientific research, and economic structures is staggering, though it simultaneously raises profound ethical considerations regarding employment, privacy, and autonomous decision-making.",
+            },
+          ],
+        },
+        {
+          id: "leisure",
+          label: "Leisure",
+          icon: "fas fa-gamepad",
+          color: "rgba(168,85,247,.2)",
+          border: "rgba(168,85,247,.4)",
+          questions: [
+            {
+              q: "What do you usually do on weekends?",
+              easy: "I usually stay at home and watch movies.",
+              medium:
+                "On weekends I usually relax, watch films, and spend time with my friends or family.",
+              advanced:
+                "During weekends I prefer balancing relaxation and productivity by spending quality time with friends, watching critically acclaimed films, and working on personal creative projects that I cannot pursue during the working week.",
+            },
+            {
+              q: "Do you have any hobbies?",
+              easy: "Yes, I like reading and cooking.",
+              medium:
+                "Yes, I enjoy reading, cooking, and occasionally painting. These hobbies help me relax and express my creativity.",
+              advanced:
+                "I cultivate several hobbies that I find intellectually and creatively fulfilling — literary fiction, culinary experimentation, and watercolour painting. Each provides a distinct form of cognitive engagement and serves as a meaningful counterbalance to professional demands.",
+            },
+            {
+              q: "Do you prefer indoor or outdoor activities?",
+              easy: "I prefer indoor activities like watching TV.",
+              medium:
+                "I enjoy both, but I slightly prefer outdoor activities like hiking or cycling because they keep me active.",
+              advanced:
+                "While I appreciate the comfort of indoor pursuits, I genuinely gravitate towards outdoor activities. The physiological benefits of fresh air and physical exertion, combined with the psychological restorative effect of natural environments, make outdoor recreation profoundly rewarding.",
+            },
+            {
+              q: "How do you like to spend your free time?",
+              easy: "I spend time with my family.",
+              medium:
+                "I enjoy spending free time with family, reading books and exploring new restaurants in the city.",
+              advanced:
+                "My leisure time is thoughtfully divided between social connections — nurturing relationships with family and close friends — and personal enrichment through reading, culinary exploration, and occasional travel. I believe this balance between social and solitary activities is essential for wellbeing.",
+            },
+          ],
+        },
+        {
+          id: "health",
+          label: "Health",
+          icon: "fas fa-heartbeat",
+          color: "rgba(16,185,129,.2)",
+          border: "rgba(16,185,129,.4)",
+          questions: [
+            {
+              q: "How do you stay healthy?",
+              easy: "I exercise and eat vegetables.",
+              medium:
+                "I try to exercise three times a week, eat balanced meals, and get enough sleep to maintain good health.",
+              advanced:
+                "I maintain my health through a structured combination of regular cardiovascular and strength training exercise, a predominantly whole-food diet, consistent sleep hygiene, and stress management practices such as meditation and mindful breathing.",
+            },
+            {
+              q: "Do you think people are more health-conscious nowadays?",
+              easy: "Yes, more people exercise now.",
+              medium:
+                "Yes, I think people are much more aware of health issues today. Social media and better education have helped spread health information.",
+              advanced:
+                "Contemporary society has undeniably become more health-conscious, driven by unprecedented access to nutritional research, fitness technology, and wellness communities via digital platforms. However, this increased awareness coexists paradoxically with rising rates of sedentary behaviour and processed food consumption.",
+            },
+            {
+              q: "What do you do when you feel stressed?",
+              easy: "I listen to music or sleep.",
+              medium:
+                "When I feel stressed I usually go for a walk, listen to calming music, or talk to a friend about my problems.",
+              advanced:
+                "My stress management repertoire includes several evidence-based strategies: vigorous physical exercise to metabolise cortisol, mindfulness meditation for cognitive reframing, and meaningful social connection. I have found that combining physiological and psychological approaches yields the most sustainable stress relief.",
+            },
+            {
+              q: "Is mental health as important as physical health?",
+              easy: "Yes, both are very important.",
+              medium:
+                "Absolutely. Mental health is just as important as physical health because they are closely connected and affect each other.",
+              advanced:
+                "Mental and physical health are profoundly interconnected dimensions of overall wellbeing, and their artificial separation in traditional healthcare models has been increasingly challenged by contemporary research. Psychological states demonstrably influence physiological outcomes, and vice versa, making holistic approaches to health absolutely essential.",
+            },
+          ],
+        },
+        {
+          id: "sports",
+          label: "Sports",
+          icon: "fas fa-futbol",
+          color: "rgba(239,68,68,.2)",
+          border: "rgba(239,68,68,.4)",
+          questions: [
+            {
+              q: "Do you play any sports?",
+              easy: "Yes, I play football sometimes.",
+              medium:
+                "Yes, I regularly play football with friends on weekends and I also enjoy swimming during the summer.",
+              advanced:
+                "I am a regular participant in both team and individual sports. Football provides the social cohesion and tactical stimulation I crave, while swimming offers a meditative, low-impact complement that develops cardiovascular endurance and promotes recovery.",
+            },
+            {
+              q: "Is sport important for young people?",
+              easy: "Yes, it keeps them healthy and active.",
+              medium:
+                "Sport is very important for young people because it teaches teamwork, discipline and keeps them physically healthy.",
+              advanced:
+                "Sport plays a multifaceted developmental role for young people that extends far beyond mere physical fitness. The cultivation of teamwork, resilience, competitive sportsmanship, and disciplined goal-setting through athletic participation provides psychological and social foundations that benefit individuals throughout their lives.",
+            },
+            {
+              q: "Do you prefer watching or playing sports?",
+              easy: "I prefer playing sports.",
+              medium:
+                "I prefer playing sports because it is more fun and I feel more involved. Watching can be exciting but it is more passive.",
+              advanced:
+                "While I have deep appreciation for sports as a spectacle — the tactical complexity and athletic virtuosity on display at elite level is genuinely captivating — I derive significantly greater personal satisfaction from active participation. The embodied experience of physical challenge and competitive engagement is irreplaceable.",
+            },
+            {
+              q: "What sport would you like to learn in the future?",
+              easy: "I would like to learn tennis.",
+              medium:
+                "I would love to learn tennis in the future. It seems like an elegant sport that requires both physical and mental agility.",
+              advanced:
+                "I have long harboured ambitions of learning tennis. The sport's combination of fine motor precision, strategic thinking, physical athleticism, and psychological composure under pressure represents an extraordinarily rich and multidimensional challenge that I find deeply compelling.",
+            },
+          ],
+        },
+      ];
+
+      const GRAMMAR_QUESTIONS = [
+        // Past Simple vs Continuous
+        {
+          tag: "past",
+          topic: "Past Tenses",
+          q: "I ____ TV when he called.",
+          options: ["watched", "was watching", "watch"],
+          correct: 1,
+          rule: "Past Continuous for an action in progress when another (Past Simple) interrupted it.",
+          example: '"I was reading when my friend arrived."',
+          wrong_explain:
+            "Past Simple (watched) would mean the action was completed, not in progress at the time of the call.",
+        },
+        {
+          tag: "past",
+          topic: "Past Tenses",
+          q: "She ____ to school every day last year.",
+          options: ["walked", "was walking", "walk"],
+          correct: 0,
+          rule: "Past Simple is used for regular, repeated actions in the past.",
+          example: '"He played football every weekend when he was young."',
+          wrong_explain:
+            "Was walking implies a continuous action in progress, but this is a repeated habitual action.",
+        },
+        {
+          tag: "past",
+          topic: "Past Tenses",
+          q: "They ____ dinner when the lights went out.",
+          options: ["had", "were having", "have"],
+          correct: 1,
+          rule: "Past Continuous describes an action that was happening at a specific moment in the past.",
+          example: '"We were watching a film when it started to rain."',
+          wrong_explain:
+            '"Had" (Past Simple) suggests the action was finished, but the sentence implies it was ongoing.',
+        },
+        {
+          tag: "past",
+          topic: "Past Tenses",
+          q: "While I ____, my phone rang.",
+          options: ["slept", "was sleeping", "sleep"],
+          correct: 1,
+          rule: 'After "while", we use Past Continuous to show an ongoing action.',
+          example: '"While she was cooking, the children were playing."',
+          wrong_explain:
+            '"Slept" (Past Simple) is used for completed actions, not for actions that were in progress.',
+        },
+        {
+          tag: "past",
+          topic: "Past Tenses",
+          q: "He ____ his keys on the table yesterday.",
+          options: ["left", "was leaving", "leaves"],
+          correct: 0,
+          rule: "Past Simple is used for single completed actions at a specific time in the past.",
+          example: '"She forgot her bag at home this morning."',
+          wrong_explain:
+            '"Was leaving" implies an ongoing action, but leaving keys is an instant completed act.',
+        },
+        {
+          tag: "past",
+          topic: "Past Tenses",
+          q: "I ____ a great film last night.",
+          options: ["watch", "watched", "was watching"],
+          correct: 1,
+          rule: 'Past Simple is used for completed actions in the past (often with time expressions like "last night").',
+          example: '"We visited Paris last summer."',
+          wrong_explain:
+            '"Watch" is present tense. "Was watching" implies it was in progress, not completed.',
+        },
+
+        // Present Perfect
+        {
+          tag: "perfect",
+          topic: "Present Perfect",
+          q: "I ____ never tried sushi before.",
+          options: ["have", "had", "has"],
+          correct: 0,
+          rule: 'Present Perfect is formed with HAVE/HAS + past participle. Use "have" with I/you/we/they.',
+          example: '"She has visited London three times."',
+          wrong_explain:
+            '"Had" is Past Perfect. "Has" is for third person singular (he/she/it), not "I".',
+        },
+        {
+          tag: "perfect",
+          topic: "Present Perfect",
+          q: "She ____ already finished the report.",
+          options: ["have", "had", "has"],
+          correct: 2,
+          rule: "Use HAS with third-person singular (he, she, it) in Present Perfect.",
+          example: '"He has just left the office."',
+          wrong_explain:
+            '"Have" is for I/you/we/they. "Had" is Past Perfect, used for the more distant past.',
+        },
+        {
+          tag: "perfect",
+          topic: "Present Perfect",
+          q: "We ____ known each other for ten years.",
+          options: ["have", "has", "had"],
+          correct: 0,
+          rule: 'Use HAVE with we/you/they in Present Perfect. "For" expresses duration.',
+          example: '"They have lived here for five years."',
+          wrong_explain: '"Has" is for he/she/it. "Had" is Past Perfect.',
+        },
+        {
+          tag: "perfect",
+          topic: "Present Perfect",
+          q: "____ you ever been to Japan?",
+          options: ["Have", "Has", "Had"],
+          correct: 0,
+          rule: "Use HAVE in Present Perfect questions with you/I/we/they.",
+          example: '"Have you tried this restaurant?"',
+          wrong_explain:
+            '"Has" is for he/she/it. "Had" would make this Past Perfect, a different meaning.',
+        },
+        {
+          tag: "perfect",
+          topic: "Present Perfect",
+          q: "He ____ just called me.",
+          options: ["have", "has", "had"],
+          correct: 1,
+          rule: 'HAS is used with he/she/it. "Just" typically appears in Present Perfect.',
+          example: '"She has just left."',
+          wrong_explain:
+            '"Have" is for I/you/we/they. "Had" forms Past Perfect.',
+        },
+
+        // Conditionals
+        {
+          tag: "conditional",
+          topic: "Conditionals",
+          q: "If I had studied harder, I ____ passed the exam.",
+          options: ["will have", "would have", "would"],
+          correct: 1,
+          rule: "Third Conditional: If + Past Perfect → would have + past participle. For impossible/imaginary past.",
+          example:
+            '"If she had left earlier, she would have caught the train."',
+          wrong_explain:
+            '"Will have" is future perfect. "Would" alone is for second conditional (present unreal).',
+        },
+        {
+          tag: "conditional",
+          topic: "Conditionals",
+          q: "If it rains tomorrow, we ____ cancel the picnic.",
+          options: ["would", "will", "would have"],
+          correct: 1,
+          rule: "First Conditional: If + Present Simple → WILL. Used for real, likely future conditions.",
+          example: '"If you study, you will pass."',
+          wrong_explain:
+            '"Would" is for second conditional (hypothetical). "Would have" is for third conditional (past).',
+        },
+        {
+          tag: "conditional",
+          topic: "Conditionals",
+          q: "If I were a bird, I ____ fly around the world.",
+          options: ["will", "would", "would have"],
+          correct: 1,
+          rule: "Second Conditional: If + Past Simple → WOULD + infinitive. For hypothetical/unreal present.",
+          example: '"If I won the lottery, I would travel everywhere."',
+          wrong_explain:
+            '"Will" is for real conditions (first conditional). "Would have" is for past unreal situations.',
+        },
+        {
+          tag: "conditional",
+          topic: "Conditionals",
+          q: "If you heat water to 100°C, it ____.",
+          options: ["boils", "would boil", "will boil"],
+          correct: 0,
+          rule: "Zero Conditional: If + Present Simple → Present Simple. For facts and scientific truths.",
+          example: '"If you mix red and blue, you get purple."',
+          wrong_explain:
+            '"Would boil" is hypothetical. "Will boil" implies a prediction, but this is a scientific fact.',
+        },
+
+        // Modal verbs
+        {
+          tag: "modal",
+          topic: "Modal Verbs",
+          q: "You ____ wear a seatbelt. It's the law.",
+          options: ["should", "must", "might"],
+          correct: 1,
+          rule: '"Must" expresses strong obligation or necessity (often from the speaker).',
+          example: '"You must submit your assignment by Friday."',
+          wrong_explain:
+            '"Should" is advice/recommendation, not obligation. "Might" is possibility, far too weak here.',
+        },
+        {
+          tag: "modal",
+          topic: "Modal Verbs",
+          q: "She ____ be at home — her lights are on.",
+          options: ["must", "should", "can"],
+          correct: 0,
+          rule: '"Must" expresses logical deduction/certainty based on evidence.',
+          example: '"The roads are wet — it must have rained."',
+          wrong_explain:
+            '"Should" implies expectation from duty, not deduction. "Can" is about ability or possibility, not deduction.',
+        },
+        {
+          tag: "modal",
+          topic: "Modal Verbs",
+          q: "You ____ smoke in this area. It is strictly forbidden.",
+          options: ["should not", "must not", "might not"],
+          correct: 1,
+          rule: '"Must not" (mustn\'t) expresses a strong prohibition.',
+          example: '"You must not use your phone while driving."',
+          wrong_explain:
+            '"Should not" is softer advice. "Might not" is uncertainty, not prohibition.',
+        },
+        {
+          tag: "modal",
+          topic: "Modal Verbs",
+          q: "____ you help me with this bag, please?",
+          options: ["Must", "Could", "Should"],
+          correct: 1,
+          rule: '"Could" is used for polite requests.',
+          example: '"Could you open the window, please?"',
+          wrong_explain:
+            '"Must" is obligation, inappropriate for requests. "Should" implies expectation rather than a polite question.',
+        },
+        {
+          tag: "modal",
+          topic: "Modal Verbs",
+          q: "I ____ speak French when I was young, but I have forgotten.",
+          options: ["could", "should", "must"],
+          correct: 0,
+          rule: '"Could" expresses past ability.',
+          example: '"She could run very fast as a child."',
+          wrong_explain:
+            '"Should" is about obligation or advice. "Must" is about necessity or deduction — not past ability.',
+        },
+
+        // Comparatives
+        {
+          tag: "comparative",
+          topic: "Comparatives",
+          q: "This exercise is ____ than the previous one.",
+          options: ["more difficult", "difficulter", "most difficult"],
+          correct: 0,
+          rule: "For adjectives with 2+ syllables, use MORE + adjective to form the comparative.",
+          example: '"This film is more interesting than the last one."',
+          wrong_explain:
+            '"Difficulter" is not a word. "Most difficult" is superlative (the ___est/most), not comparative.',
+        },
+        {
+          tag: "comparative",
+          topic: "Comparatives",
+          q: "She is the ____ student in the class.",
+          options: ["most intelligent", "more intelligent", "intelligentest"],
+          correct: 0,
+          rule: "Superlative of multi-syllable adjectives: THE MOST + adjective.",
+          example: '"He is the most talented musician I have ever heard."',
+          wrong_explain:
+            '"More intelligent" is comparative (comparing two things). "Intelligentest" is not correct English.',
+        },
+        {
+          tag: "comparative",
+          topic: "Comparatives",
+          q: "Today is ____ than yesterday.",
+          options: ["more hot", "hotter", "hottest"],
+          correct: 1,
+          rule: "Short adjectives (1 syllable): add -ER for comparative. Hot → Hotter.",
+          example: '"This summer is hotter than last year."',
+          wrong_explain:
+            '"More hot" is incorrect — short adjectives use -ER. "Hottest" is superlative, not comparative.',
+        },
+        {
+          tag: "comparative",
+          topic: "Comparatives",
+          q: "Mount Everest is the ____ mountain in the world.",
+          options: ["most high", "higher", "highest"],
+          correct: 2,
+          rule: "Short adjectives use -EST for superlative. High → highest.",
+          example: '"The Nile is the longest river in the world."',
+          wrong_explain:
+            '"Most high" is incorrect for a single-syllable word. "Higher" is comparative, not superlative.',
+        },
+
+        // Phrasal verbs
+        {
+          tag: "phrasal",
+          topic: "Phrasal Verbs",
+          q: "I need to ____ this application form before the deadline.",
+          options: ["fill in", "fill up", "fill out"],
+          correct: 0,
+          rule: '"Fill in" or "fill out" both mean to complete a form. "Fill up" means to make full (a tank, a glass).',
+          example: '"Please fill in all the boxes on the form."',
+          wrong_explain:
+            '"Fill up" refers to filling a container to the top, not completing a form.',
+        },
+        {
+          tag: "phrasal",
+          topic: "Phrasal Verbs",
+          q: "The meeting has been ____ until next week.",
+          options: ["put off", "put out", "put up"],
+          correct: 0,
+          rule: '"Put off" means to postpone or delay something.',
+          example:
+            '"They put off the decision until they had more information."',
+          wrong_explain:
+            '"Put out" means to extinguish. "Put up" means to accommodate someone or erect something.',
+        },
+        {
+          tag: "phrasal",
+          topic: "Phrasal Verbs",
+          q: "He ____ smoking after his health scare.",
+          options: ["gave up", "gave out", "gave away"],
+          correct: 0,
+          rule: '"Give up" means to stop doing a habit.',
+          example: '"She gave up eating meat two years ago."',
+          wrong_explain:
+            '"Gave out" means distributed or ran out of supply. "Gave away" means donated something for free.',
+        },
+        {
+          tag: "phrasal",
+          topic: "Phrasal Verbs",
+          q: "Can you ____ the music? I am trying to concentrate.",
+          options: ["turn down", "turn off", "turn up"],
+          correct: 0,
+          rule: '"Turn down" means to reduce the volume or level of something.',
+          example: '"Please turn down the TV — it\'s too loud."',
+          wrong_explain:
+            '"Turn off" stops it completely. "Turn up" means to increase the volume.',
+        },
+        {
+          tag: "phrasal",
+          topic: "Phrasal Verbs",
+          q: "I ____ an old photo album while cleaning.",
+          options: ["came across", "came up", "came through"],
+          correct: 0,
+          rule: '"Come across" means to find or encounter something by chance.',
+          example: '"I came across an interesting article online."',
+          wrong_explain:
+            '"Came up" means arose or was mentioned. "Came through" means survived or succeeded.',
+        },
+      ];
+
+      // ─── STATE ─────────────────────────────────────────────────────────────────
+      let state = {
+        xp: 0,
+        level: 1,
+        streak: 0,
+        lastStudyDate: null,
+        gramCorrect: 0,
+        gramWrong: 0,
+        gramTotal: 0,
+        speakingTopicsVisited: [],
+        examHistory: [],
+        gramTopicStats: {},
+        currentGramFilter: "all",
+        currentGramQuestions: [],
+        currentGramIndex: 0,
+        currentGramAnswered: false,
+        examActive: false,
+        examQuestions: [],
+        examIndex: 0,
+        examCorrect: 0,
+        examTimer: null,
+        examSeconds: 480,
+        examMistakes: [],
+      };
+
+      function saveState() {
+        localStorage.setItem("examprep_state", JSON.stringify(state));
+      }
+      function loadState() {
+        const s = localStorage.getItem("examprep_state");
+        if (s) state = Object.assign({}, state, JSON.parse(s));
+        updateStreak();
+      }
+      function updateStreak() {
+        const today = new Date().toDateString();
+        if (state.lastStudyDate !== today) {
+          const yesterday = new Date(Date.now() - 86400000).toDateString();
+          if (state.lastStudyDate === yesterday) state.streak++;
+          else if (state.lastStudyDate !== today) state.streak = 1;
+          state.lastStudyDate = today;
+          saveState();
+        }
+        document.getElementById("nav-streak").textContent = state.streak;
+      }
+      function addXP(n) {
+        state.xp += n;
+        const xpPerLevel = 100;
+        state.level = Math.floor(state.xp / xpPerLevel) + 1;
+        saveState();
+      }
+
+      // ─── NAVIGATION ──────────────────────────────────────────────────────────
+      function showSection(id) {
+        document
+          .querySelectorAll("section")
+          .forEach((s) => s.classList.remove("active"));
+        document.getElementById("sec-" + id).classList.add("active");
+        document
+          .querySelectorAll(".nav-link")
+          .forEach((n) => n.classList.remove("active"));
+        document
+          .querySelector(`[onclick*="'${id}'"]`)
+          ?.classList?.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        if (id === "grammar") initGrammar();
+        if (id === "speaking") initSpeaking();
+        if (id === "dashboard") renderDashboard();
+        if (id === "exam") {
+          document.getElementById("exam-intro").classList.remove("hidden");
+          document.getElementById("exam-running").classList.add("hidden");
+          document.getElementById("exam-results").classList.add("hidden");
+        }
+      }
+      function toggleMobileMenu() {
+        const m = document.getElementById("mobile-nav");
+        m.classList.toggle("hidden");
+        m.classList.toggle("open");
+      }
+
+      // ─── SPEAKING ────────────────────────────────────────────────────────────
+      function initSpeaking() {
+        const grid = document.getElementById("topic-grid");
+        grid.innerHTML = "";
+        TOPICS.forEach((t) => {
+          const card = document.createElement("div");
+          card.className = "glass topic-card text-center py-6 px-4 fade-in";
+          card.style.borderColor = t.border;
+          card.innerHTML = `<i class="${t.icon} text-3xl mb-3" style="color:${t.border}"></i><div class="font-display font-semibold text-white text-sm">${t.label}</div>`;
+          card.onclick = () => openTopic(t);
+          grid.appendChild(card);
+        });
+      }
+
+      function openTopic(t) {
+        if (!state.speakingTopicsVisited.includes(t.id)) {
+          state.speakingTopicsVisited.push(t.id);
+          addXP(5);
+          saveState();
+        }
+        document.getElementById("topic-title").textContent = t.label;
+        document.getElementById("questions-panel").classList.remove("hidden");
+        document.getElementById("topic-grid").classList.add("hidden");
+        const list = document.getElementById("questions-list");
+        list.innerHTML = "";
+        t.questions.forEach((q, i) => {
+          const card = document.createElement("div");
+          card.className = "glass p-6 fade-in";
+          card.style.animationDelay = i * 0.07 + "s";
+          card.innerHTML = `
+      <p class="font-display text-white font-semibold mb-4 text-base">${q.q}</p>
+      <div class="flex gap-2 mb-4 flex-wrap">
+        <button class="diff-btn diff-easy" onclick="showAnswer(this,'easy')">Easy</button>
+        <button class="diff-btn diff-medium" onclick="showAnswer(this,'medium')">Medium</button>
+        <button class="diff-btn diff-advanced" onclick="showAnswer(this,'advanced')">Advanced</button>
+      </div>
+      <div class="answer-box hidden mt-3 p-4 rounded-xl" style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)">
+        <div class="answer-text text-slate-300 text-sm leading-relaxed mb-3"></div>
+        <div class="flex gap-2 flex-wrap">
+          <button class="copy-btn" onclick="copyAnswer(this)"><i class="fas fa-copy mr-1"></i>Copy</button>
+          <button class="copy-btn" onclick="shuffleAnswer(this,'${encodeURIComponent(JSON.stringify(q))}')"><i class="fas fa-wand-magic-sparkles mr-1"></i>Vary answer</button>
+        </div>
+      </div>
+    `;
+          list.appendChild(card);
+        });
+        document.getElementById("topic-grid").classList.add("hidden");
+
+        // Back button wires
+        const backBtn = document.querySelector("#questions-panel button");
+        backBtn.onclick = () => {
+          document.getElementById("questions-panel").classList.add("hidden");
+          document.getElementById("topic-grid").classList.remove("hidden");
+        };
+      }
+
+      function showAnswer(btn, level) {
+        const card = btn.closest(".glass");
+        const box = card.querySelector(".answer-box");
+        const textEl = card.querySelector(".answer-text");
+        // find question data via parent
+        const allCards = Array.from(
+          document.getElementById("questions-list").children,
+        );
+        const idx = allCards.indexOf(card);
+        const topicLabel = document.getElementById("topic-title").textContent;
+        const topic = TOPICS.find((t) => t.label === topicLabel);
+        const q = topic.questions[idx];
+        box.classList.remove("hidden");
+        textEl.textContent = q[level];
+        card
+          .querySelectorAll(".diff-btn")
+          .forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        box.style.animation = "none";
+        box.offsetHeight;
+        box.style.animation = "fadeIn .3s ease";
+      }
+
+      function copyAnswer(btn) {
+        const text = btn
+          .closest(".answer-box")
+          .querySelector(".answer-text").textContent;
+        navigator.clipboard.writeText(text).then(() => {
+          btn.textContent = "✓ Copied!";
+          btn.classList.add("copied");
+          setTimeout(() => {
+            btn.innerHTML = '<i class="fas fa-copy mr-1"></i>Copy';
+            btn.classList.remove("copied");
+          }, 2000);
+        });
+      }
+
+      function shuffleAnswer(btn, qJson) {
+        const q = JSON.parse(decodeURIComponent(qJson));
+        const box = btn.closest(".answer-box");
+        const textEl = box.querySelector(".answer-text");
+        const activeBtn = box
+          .closest(".glass")
+          .querySelector(".diff-btn.active");
+        const level = activeBtn
+          ? activeBtn.classList.contains("diff-easy")
+            ? "easy"
+            : activeBtn.classList.contains("diff-medium")
+              ? "medium"
+              : "advanced"
+          : "medium";
+        const answers = [q.easy, q.medium, q.advanced];
+        const variants = {
+          easy: [
+            "I usually " + q.easy.toLowerCase().split("i usually")[1] || q.easy,
+            "Simply put: " + q.easy,
+            q.easy,
+          ],
+          medium: [
+            q.medium,
+            "Personally, " +
+              q.medium.charAt(0).toLowerCase() +
+              q.medium.slice(1),
+            q.medium + " I find this really enjoyable.",
+          ],
+          advanced: [
+            q.advanced,
+            "From my perspective, " +
+              q.advanced.charAt(0).toLowerCase() +
+              q.advanced.slice(1),
+            q.advanced,
+          ],
+        };
+        const pool = variants[level] || answers;
+        const cur = textEl.textContent;
+        let pick = pool[Math.floor(Math.random() * pool.length)];
+        if (pick === cur) pick = pool[(pool.indexOf(cur) + 1) % pool.length];
+        textEl.style.opacity = "0";
+        setTimeout(() => {
+          textEl.textContent = pick;
+          textEl.style.opacity = "1";
+          textEl.style.transition = "opacity .3s";
+        }, 200);
+      }
+
+      // ─── GRAMMAR ─────────────────────────────────────────────────────────────
+      let gramFiltered = [];
+      function filterGrammar(tag, btn) {
+        state.currentGramFilter = tag;
+        document
+          .querySelectorAll("#grammar-filter .tab-btn")
+          .forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        gramFiltered =
+          tag === "all"
+            ? [...GRAMMAR_QUESTIONS]
+            : GRAMMAR_QUESTIONS.filter((q) => q.tag === tag);
+        shuffle(gramFiltered);
+        state.currentGramIndex = 0;
+        state.currentGramAnswered = false;
+        renderGramQuestion();
+      }
+
+      function initGrammar() {
+        gramFiltered = [...GRAMMAR_QUESTIONS];
+        shuffle(gramFiltered);
+        state.currentGramIndex = 0;
+        state.currentGramAnswered = false;
+        renderGramQuestion();
+        updateGramScore();
+      }
+
+      function renderGramQuestion() {
+        const card = document.getElementById("gram-card");
+        if (gramFiltered.length === 0) {
+          card.innerHTML =
+            '<p class="text-slate-400">No questions for this filter.</p>';
+          return;
+        }
+        if (state.currentGramIndex >= gramFiltered.length) {
+          card.innerHTML = `<div class="text-center py-8"><div class="text-5xl mb-4">🎉</div><h3 class="font-display text-2xl font-bold text-white mb-2">All done!</h3><p class="text-slate-400 mb-6">You've completed all questions in this category.</p><button class="btn-primary" onclick="resetGrammar()"><span><i class="fas fa-rotate-left mr-2"></i>Start Over</span></button></div>`;
+          return;
+        }
+        const q = gramFiltered[state.currentGramIndex];
+        state.currentGramAnswered = false;
+        card.className = "glass p-8 fade-in";
+        card.innerHTML = `
+    <div class="flex items-center justify-between mb-6">
+      <span class="text-xs font-semibold px-3 py-1 rounded-full" style="background:rgba(99,102,241,.15);color:#818cf8;border:1px solid rgba(99,102,241,.3)">${q.topic}</span>
+      <span class="text-slate-500 text-sm">${state.currentGramIndex + 1} / ${gramFiltered.length}</span>
+    </div>
+    <h3 class="font-display text-2xl font-bold text-white mb-8">${q.q}</h3>
+    <div class="space-y-3 mb-6" id="gram-options">
+      ${q.options.map((o, i) => `<button class="gram-option" onclick="checkGram(${i})">${String.fromCharCode(65 + i)}. ${o}</button>`).join("")}
+    </div>
+    <div id="gram-feedback" class="hidden"></div>
+    <div class="flex justify-end mt-6">
+      <button class="btn-primary hidden" id="gram-next" onclick="nextGramQuestion()"><span>Next Question <i class="fas fa-arrow-right ml-2"></i></span></button>
+    </div>
+  `;
+      }
+
+      function checkGram(chosenIdx) {
+        if (state.currentGramAnswered) return;
+        state.currentGramAnswered = true;
+        const q = gramFiltered[state.currentGramIndex];
+        const isCorrect = chosenIdx === q.correct;
+        const opts = document.querySelectorAll(".gram-option");
+        opts.forEach((btn, i) => {
+          btn.disabled = true;
+          if (i === q.correct) btn.classList.add("correct");
+        });
+        if (!isCorrect) opts[chosenIdx].classList.add("wrong");
+
+        state.gramTotal++;
+        if (isCorrect) {
+          state.gramCorrect++;
+          addXP(10);
+          document.getElementById("gram-feedback").className =
+            "success-box fade-in";
+          document.getElementById("gram-feedback").innerHTML =
+            `<div class="flex items-center gap-2 text-emerald-400 font-semibold mb-1"><i class="fas fa-check-circle"></i> Correct! Well done.</div><p class="text-emerald-300 text-sm">+10 XP earned</p>`;
+        } else {
+          state.gramWrong++;
+          if (!state.gramTopicStats[q.topic])
+            state.gramTopicStats[q.topic] = { correct: 0, wrong: 0 };
+          state.gramTopicStats[q.topic].wrong++;
+          document.getElementById("gram-feedback").className =
+            "explanation-box fade-in";
+          document.getElementById("gram-feedback").innerHTML = `
+      <div class="flex items-center gap-2 text-red-400 font-semibold mb-3"><i class="fas fa-times-circle"></i> Incorrect</div>
+      <div class="mb-3"><span class="text-slate-400 text-sm">Correct answer: </span><span class="text-white font-semibold">${q.options[q.correct]}</span></div>
+      <div class="mb-3"><p class="text-xs text-indigo-300 font-semibold uppercase tracking-wider mb-1">Grammar Rule</p><p class="text-slate-300 text-sm">${q.rule}</p></div>
+      <div class="mb-3"><p class="text-xs text-indigo-300 font-semibold uppercase tracking-wider mb-1">Example</p><p class="text-slate-300 text-sm italic">${q.example}</p></div>
+      <div><p class="text-xs text-indigo-300 font-semibold uppercase tracking-wider mb-1">Why your answer was wrong</p><p class="text-slate-300 text-sm">${q.wrong_explain}</p></div>
+    `;
+        }
+        if (isCorrect && state.gramTopicStats[q.topic] === undefined) {
+          state.gramTopicStats[q.topic] = { correct: 0, wrong: 0 };
+        }
+        if (isCorrect) {
+          if (!state.gramTopicStats[q.topic])
+            state.gramTopicStats[q.topic] = { correct: 0, wrong: 0 };
+          state.gramTopicStats[q.topic].correct++;
+        }
+        document.getElementById("gram-feedback").classList.remove("hidden");
+        document.getElementById("gram-next").classList.remove("hidden");
+        updateGramScore();
+        saveState();
+      }
+
+      function nextGramQuestion() {
+        state.currentGramIndex++;
+        renderGramQuestion();
+      }
+
+      function updateGramScore() {
+        document.getElementById("gram-score").textContent = state.xp;
+        document.getElementById("gram-correct").textContent = state.gramCorrect;
+        document.getElementById("gram-wrong").textContent = state.gramWrong;
+        document.getElementById("gram-total").textContent = state.gramTotal;
+        const pct =
+          state.gramTotal > 0
+            ? Math.round((state.gramCorrect / state.gramTotal) * 100)
+            : 0;
+        document.getElementById("gram-pct").textContent = pct + "%";
+        document.getElementById("gram-progress-bar").style.width = pct + "%";
+      }
+
+      function resetGrammar() {
+        state.gramCorrect = 0;
+        state.gramWrong = 0;
+        state.gramTotal = 0;
+        saveState();
+        initGrammar();
+      }
+
+      // ─── EXAM ─────────────────────────────────────────────────────────────────
+      function startExam() {
+        document.getElementById("exam-intro").classList.add("hidden");
+        document.getElementById("exam-results").classList.add("hidden");
+        document.getElementById("exam-running").classList.remove("hidden");
+        state.examQuestions = shuffle([...GRAMMAR_QUESTIONS]).slice(0, 10);
+        state.examIndex = 0;
+        state.examCorrect = 0;
+        state.examSeconds = 480;
+        state.examMistakes = [];
+        document.getElementById("exam-score-live").textContent = "0";
+        if (state.examTimer) clearInterval(state.examTimer);
+        state.examTimer = setInterval(tickTimer, 1000);
+        renderExamQuestion();
+      }
+
+      function tickTimer() {
+        state.examSeconds--;
+        const m = Math.floor(state.examSeconds / 60),
+          s = state.examSeconds % 60;
+        document.getElementById("exam-timer").textContent =
+          `${m}:${s.toString().padStart(2, "0")}`;
+        if (state.examSeconds <= 60)
+          document.getElementById("exam-timer").style.color = "#f87171";
+        if (state.examSeconds <= 0) {
+          clearInterval(state.examTimer);
+          finishExam();
+        }
+      }
+
+      function renderExamQuestion() {
+        const q = state.examQuestions[state.examIndex];
+        document.getElementById("exam-q-num").textContent = state.examIndex + 1;
+        document.getElementById("exam-progress").style.width =
+          (state.examIndex / 10) * 100 + "%";
+        const card = document.getElementById("exam-card");
+        card.className = "glass p-8 fade-in";
+        card.innerHTML = `
+    <h3 class="font-display text-2xl font-bold text-white mb-8">${q.q}</h3>
+    <div class="space-y-3">
+      ${q.options.map((o, i) => `<button class="gram-option" onclick="checkExam(${i})">${String.fromCharCode(65 + i)}. ${o}</button>`).join("")}
+    </div>
+  `;
+      }
+
+      function checkExam(idx) {
+        const q = state.examQuestions[state.examIndex];
+        const isCorrect = idx === q.correct;
+        const opts = document.querySelectorAll("#exam-card .gram-option");
+        opts.forEach((b, i) => {
+          b.disabled = true;
+          if (i === q.correct) b.classList.add("correct");
+        });
+        if (!isCorrect) {
+          opts[idx].classList.add("wrong");
+          state.examMistakes.push({ q, chosen: idx });
+        } else {
+          state.examCorrect++;
+          document.getElementById("exam-score-live").textContent =
+            state.examCorrect * 10;
+        }
+
+        setTimeout(() => {
+          state.examIndex++;
+          if (state.examIndex >= 10) finishExam();
+          else renderExamQuestion();
+        }, 1200);
+      }
+
+      function finishExam() {
+        clearInterval(state.examTimer);
+        const pct = Math.round((state.examCorrect / 10) * 100);
+        document.getElementById("exam-running").classList.add("hidden");
+        document.getElementById("exam-results").classList.remove("hidden");
+
+        const icon =
+          pct >= 80 ? "🏆" : pct >= 60 ? "👍" : pct >= 40 ? "📚" : "💪";
+        const title =
+          pct >= 80
+            ? "Excellent!"
+            : pct >= 60
+              ? "Good Job!"
+              : pct >= 40
+                ? "Keep Practising"
+                : "Don't Give Up!";
+        const sub =
+          pct >= 80
+            ? "Outstanding performance. You're exam-ready!"
+            : pct >= 60
+              ? "Solid score. A bit more practice and you'll ace it."
+              : pct >= 40
+                ? "Keep studying — you're making progress."
+                : "Every attempt makes you stronger!";
+        document.getElementById("exam-result-icon").textContent = icon;
+        document.getElementById("exam-result-title").textContent = title;
+        document.getElementById("exam-result-sub").textContent = sub;
+        document.getElementById("r-score").textContent = state.examCorrect * 10;
+        document.getElementById("r-correct").textContent = state.examCorrect;
+        document.getElementById("r-wrong").textContent = 10 - state.examCorrect;
+        document.getElementById("r-pct").textContent = pct + "%";
+
+        // Mistake review
+        const mr = document.getElementById("mistake-review");
+        if (state.examMistakes.length > 0) {
+          mr.innerHTML = `<h3 class="font-display text-lg font-semibold text-white mb-4"><i class="fas fa-magnifying-glass text-amber-400 mr-2"></i>Mistake Review</h3>`;
+          state.examMistakes.forEach((m) => {
+            const div = document.createElement("div");
+            div.className = "explanation-box mb-3 fade-in";
+            div.innerHTML = `<p class="text-white font-semibold mb-2">${m.q.q}</p>
+        <p class="text-sm text-red-400 mb-1">Your answer: ${m.q.options[m.chosen]}</p>
+        <p class="text-sm text-emerald-400 mb-2">Correct: ${m.q.options[m.correct]}</p>
+        <p class="text-slate-300 text-sm">${m.q.rule}</p>`;
+            mr.appendChild(div);
+          });
+        } else {
+          mr.innerHTML = "";
+        }
+
+        addXP(state.examCorrect * 10);
+        state.examHistory.push({
+          date: new Date().toLocaleDateString(),
+          score: state.examCorrect * 10,
+          pct,
+        });
+        saveState();
+      }
+
+      // ─── DASHBOARD ───────────────────────────────────────────────────────────
+      function renderDashboard() {
+        const xpPerLevel = 100;
+        const xpInLevel = state.xp % xpPerLevel;
+        const pctXP = (xpInLevel / xpPerLevel) * 100;
+        const levelNames = [
+          "Beginner",
+          "Elementary",
+          "Pre-Intermediate",
+          "Intermediate",
+          "Upper-Intermediate",
+          "Advanced",
+          "Proficiency",
+        ];
+        document.getElementById("db-level").textContent = state.level;
+        document.getElementById("db-level-name").textContent =
+          levelNames[Math.min(state.level - 1, levelNames.length - 1)];
+        document.getElementById("db-streak").textContent = state.streak;
+        document.getElementById("db-xp").textContent = state.xp;
+        document.getElementById("db-xp-next").textContent =
+          xpPerLevel - xpInLevel;
+        document.getElementById("db-xp-bar").style.width = pctXP + "%";
+        document.getElementById("db-total-score").textContent = state.xp;
+        document.getElementById("db-correct").textContent = state.gramCorrect;
+        document.getElementById("db-wrong").textContent = state.gramWrong;
+        document.getElementById("db-exams").textContent =
+          state.examHistory.length;
+
+        // Speaking topics
+        const st = document.getElementById("db-speaking-topics");
+        st.innerHTML = "";
+        TOPICS.forEach((t) => {
+          const visited = state.speakingTopicsVisited.includes(t.id);
+          st.innerHTML += `<div class="flex items-center justify-between">
+      <div class="flex items-center gap-2"><i class="${t.icon} text-sm" style="color:${t.border}"></i><span class="text-slate-300 text-sm">${t.label}</span></div>
+      ${visited ? '<span class="text-xs text-emerald-400 font-semibold"><i class="fas fa-check mr-1"></i>Done</span>' : '<span class="text-xs text-slate-500">Not started</span>'}
+    </div>`;
+        });
+
+        // Grammar breakdown
+        const gt = document.getElementById("db-grammar-topics");
+        gt.innerHTML = "";
+        const topics = [
+          "Past Tenses",
+          "Present Perfect",
+          "Conditionals",
+          "Modal Verbs",
+          "Comparatives",
+          "Phrasal Verbs",
+        ];
+        topics.forEach((tp) => {
+          const data = state.gramTopicStats[tp] || { correct: 0, wrong: 0 };
+          const total = data.correct + data.wrong;
+          const acc = total > 0 ? Math.round((data.correct / total) * 100) : 0;
+          const color =
+            acc >= 70 ? "#34d399" : acc >= 40 ? "#fbbf24" : "#f87171";
+          gt.innerHTML += `<div>
+      <div class="flex justify-between text-sm mb-1"><span class="text-slate-300">${tp}</span><span style="color:${color}">${total > 0 ? acc + "%" : "—"}</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${acc}%;background:${color}"></div></div>
+    </div>`;
+        });
+
+        // Exam history
+        const eh = document.getElementById("db-exam-history");
+        if (state.examHistory.length === 0) {
+          eh.innerHTML =
+            '<p class="text-slate-500 text-sm">No exams completed yet. <span class="text-indigo-400 cursor-pointer" onclick="showSection(\'exam\')">Take your first exam →</span></p>';
+        } else {
+          eh.innerHTML = '<div class="space-y-2">';
+          state.examHistory
+            .slice()
+            .reverse()
+            .forEach((e, i) => {
+              const color =
+                e.pct >= 80
+                  ? "text-emerald-400"
+                  : e.pct >= 60
+                    ? "text-amber-400"
+                    : "text-red-400";
+              eh.innerHTML += `<div class="lb-row flex items-center justify-between py-2 px-3 rounded-xl">
+        <span class="text-slate-400 text-sm">${e.date}</span>
+        <span class="text-white font-semibold">${e.score} XP</span>
+        <span class="${color} font-bold">${e.pct}%</span>
+      </div>`;
+            });
+          eh.innerHTML += "</div>";
+        }
+      }
+
+      function clearProgress() {
+        if (confirm("Reset all progress? This cannot be undone.")) {
+          localStorage.removeItem("examprep_state");
+          state = {
+            xp: 0,
+            level: 1,
+            streak: 1,
+            lastStudyDate: new Date().toDateString(),
+            gramCorrect: 0,
+            gramWrong: 0,
+            gramTotal: 0,
+            speakingTopicsVisited: [],
+            examHistory: [],
+            gramTopicStats: {},
+            currentGramFilter: "all",
+            currentGramQuestions: [],
+            currentGramIndex: 0,
+            currentGramAnswered: false,
+            examActive: false,
+            examQuestions: [],
+            examIndex: 0,
+            examCorrect: 0,
+            examTimer: null,
+            examSeconds: 480,
+            examMistakes: [],
+          };
+          saveState();
+          renderDashboard();
+          document.getElementById("nav-streak").textContent = 0;
+        }
+      }
+
+      // ─── UTILS ───────────────────────────────────────────────────────────────
+      function shuffle(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+      }
+
+      // ─── INIT ─────────────────────────────────────────────────────────────────
+      loadState();
+      initSpeaking();
+    </script>
+  </body>
+</html>
